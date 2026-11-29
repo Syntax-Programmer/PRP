@@ -30,6 +30,7 @@ STD_API STD_Rslt STD_CALL CONT_RegionCreate(STD_Size      size,
     (*ppRegion)->pMem = calloc(1, size);
     if (!(*ppRegion)->pMem) {
         free(*ppRegion);
+        *ppRegion = nullptr;
         return STD_ERR_OOM;
     }
     (*ppRegion)->size = size;
